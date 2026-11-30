@@ -1,35 +1,54 @@
-# Lab 2. Creating Your First Jenkins Job
+# Creating Your First Jenkins Job
 
-A Freestyle project configures its build steps in the Jenkins UI. In this lab it checks out a GitHub repository and archives a file containing the build number and commit.
+## Setting up a freestyle project.
 
-## 1. Check the plugins
+A Freestyle project runs build steps configured in the Jenkins UI.
 
-Go to **Manage Jenkins → Plugins → Installed plugins** and check for **Git**, **GitHub**, **Pipeline**, and **Credentials Binding**. Plugins add capabilities such as Git checkout, webhook processing, and secret injection.
-
-Install missing plugins from **Available plugins**. Use **Updates** to review and install updates. Restart if Jenkins requests it, after active builds finish.
-
-## 2. Create and run a Freestyle project
-
-1. Fork [atulkamble/jenkins](https://github.com/atulkamble/jenkins) on GitHub.
-2. In Jenkins, select **New Item**, enter `hello-freestyle`, choose **Freestyle project**, and select **OK**.
-3. Under **Source Code Management**, select **Git**. Enter `https://github.com/YOUR_GITHUB_USER/jenkins.git` and set **Branches to build** to `*/main`. Leave **Credentials** empty for the public fork.
-4. Under **Build Steps**, select **Add build step → Execute shell** and paste:
+1. Select **New Item**, enter `hello-freestyle`, choose **Freestyle project**, and select **OK**.
+2. Under **Build Steps**, select **Add build step → Execute shell** and paste:
 
    ~~~sh
    set -eu
-   commit=$(git rev-parse --short HEAD)
-   printf 'Build %s from commit %s\n' "$BUILD_NUMBER" "$commit" > build-info.txt
+   printf 'Build %s completed\n' "$BUILD_NUMBER" > build-info.txt
    cat build-info.txt
    ~~~
 
-5. Under **Post-build Actions**, select **Archive the artifacts** and enter `build-info.txt`. Save and select **Build Now**.
-6. Open the build number under **Build History**, then **Console Output**. Check for the commit ID and `Finished: SUCCESS`. Open **Build Artifacts** on the build page to download `build-info.txt`.
+3. Under **Post-build Actions**, select **Archive the artifacts**, enter `build-info.txt`, and save.
+
+## Running builds and analyzing results.
+
+Select **Build Now**. Open the build number under **Build History**, then **Console Output**. Check for the build number and `Finished: SUCCESS`. Download `build-info.txt` under **Build Artifacts**.
 
 To see how Jenkins reports errors, temporarily add `exit 1` as the last line of the shell step and run it again. Inspect the console for `Finished: FAILURE`, then remove the line and save.
 
-## 3. Trigger a build from GitHub
+## Role of plugins in extending Jenkins functionality.
 
-Use a Jenkins HTTPS endpoint reachable by GitHub and permission to manage webhooks on your fork. For a local or SSH-only setup, complete the [SCM polling exercise](../module-03-pipelines/README.md#3-try-build-triggers).
+The **Git** plugin checks out repositories. The **GitHub** plugin receives push events. The **Pipeline** plugin runs Jenkinsfiles. **Credentials Binding** exposes stored credentials to build steps through environment variables.
+
+## Installing and managing plugins.
+
+Go to **Manage Jenkins → Plugins → Installed plugins** and check for **Git**, **GitHub**, **Pipeline**, and **Credentials Binding**.
+
+Install missing plugins from **Available plugins**. Use **Updates** to review and install updates. Restart if Jenkins requests it, after active builds finish.
+
+## Connecting Jenkins with Git/GitHub repositories.
+
+1. Fork [atulkamble/jenkins](https://github.com/atulkamble/jenkins) on GitHub.
+2. Open **hello-freestyle → Configure → Source Code Management → Git**. Set the repository URL to `https://github.com/YOUR_GITHUB_USER/jenkins.git` and **Branches to build** to `*/main`. Leave **Credentials** empty for a public fork.
+3. Replace the **Execute shell** code with the following, then save and select **Build Now**.
+
+~~~sh
+set -eu
+commit=$(git rev-parse --short HEAD)
+printf 'Build %s from commit %s\n' "$BUILD_NUMBER" "$commit" > build-info.txt
+cat build-info.txt
+~~~
+
+Confirm the console and archived file show the checked-out commit ID.
+
+## Automating builds with webhooks.
+
+Use a Jenkins HTTPS endpoint reachable by GitHub and permission to manage webhooks on your fork. For a local or SSH-only setup, complete the [SCM polling exercise](../module-03-pipelines/README.md#setting-up-build-triggers-manual-scheduled-and-scm-polling).
 
 1. In Jenkins, open **Manage Jenkins → System → GitHub → Advanced**. In **Shared secrets**, add and select a **Secret text** credential containing a random webhook secret. Save.
 2. Open **hello-freestyle → Configure → Build Triggers**, select **GitHub hook trigger for GITScm polling**, and save.
@@ -39,6 +58,6 @@ Use a Jenkins HTTPS endpoint reachable by GitHub and permission to manage webhoo
 
 A webhook asks Jenkins to check for a change immediately. The configured repository and branch determine whether the job builds. If a delivery succeeds but no build starts, compare the job’s repository and branch with the push and confirm a manual checkout succeeds.
 
-Next → [Run your first Jenkinsfile](../module-03-pipelines/README.md)
+Next → [Jenkins Pipeline Basics](../module-03-pipelines/README.md)
 
 [Jenkins GitHub plugin](https://plugins.jenkins.io/github/)

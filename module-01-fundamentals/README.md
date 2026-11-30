@@ -1,14 +1,24 @@
-# Lab 1. Jenkins Introduction, Installation, and Dashboard
+# Introduction to Jenkins, Installing Jenkins and Lab Setup & Jenkins Dashboard Overview
 
-Jenkins is an open-source automation server. It runs jobs that can check out code, build it, run tests, package artifacts, and deploy applications. Its plugin ecosystem connects Git, GitHub, credentials, and other tools. A Jenkinsfile keeps the workflow in version control so the team can review changes and run the same steps on every build.
+## What is Jenkins?
+
+Jenkins is an open-source automation server that runs software build, test, and delivery tasks.
+
+## Features and advantages of Jenkins in CI/CD pipelines.
+
+- **Automated builds and tests** give developers feedback when code changes.
+- **Plugins** connect Jenkins to Git, GitHub, credentials, and build tools.
+- **Pipeline as code** stores repeatable workflows in a Jenkinsfile that teams can review in Git.
+- **Build history** records each run with its result, logs, and archived artifacts.
+
+## Overview of continuous integration and continuous delivery concepts.
 
 - **Continuous integration (CI)** means merging small changes frequently and verifying them with automated builds and tests.
 - **Continuous delivery (CD)** keeps verified changes ready to release. A production release can require approval.
-- **Continuous deployment** automatically releases every change that passes the required checks.
 
-## Set up the lab
+## Jenkins installation
 
-Use an Ubuntu 24.04 VM with sudo access, at least 4 GB RAM and 20 GB of free disk space. The VM needs outbound access to the Ubuntu repositories, Jenkins package and plugin servers, and GitHub. Run these commands on the VM.
+On an Ubuntu 24.04 VM, run these commands with a user that has sudo access.
 
 ~~~bash
 sudo apt-get update
@@ -26,6 +36,12 @@ sudo systemctl is-active jenkins
 
 You can run the same steps with [install-jenkins-ubuntu.sh](install-jenkins-ubuntu.sh) using `sudo bash install-jenkins-ubuntu.sh`. The service check should print `active`. If startup fails, run `sudo journalctl -u jenkins -n 50 --no-pager`.
 
+[Official Jenkins Linux installation guide](https://www.jenkins.io/doc/book/installing/linux/)
+
+## Setting up the lab environment for practical sessions.
+
+Use a dedicated Ubuntu 24.04 VM with at least 4 GB RAM and 20 GB of free disk space. Allow outbound access to Ubuntu package repositories, Jenkins package and plugin servers, and GitHub.
+
 For a remote VM, allow SSH from your IP and forward the Jenkins port. Run this on your computer with your SSH username and VM address. Keep the session open.
 
 ~~~bash
@@ -37,7 +53,7 @@ ssh -L 8080:127.0.0.1:8080 ubuntu@YOUR_VM_IP
 3. Select **Install suggested plugins**, create your admin user, and finish setup.
 4. Use the built-in node for these trusted lab jobs. If a build stays queued because there are no executors, open **Manage Jenkins → Nodes → Built-In Node → Configure** and set **Number of executors** to `1` on this dedicated lab VM.
 
-## Explore the dashboard
+## Navigating the Jenkins UI.
 
 | Where to look | What it shows |
 | --- | --- |
@@ -47,8 +63,8 @@ ssh -L 8080:127.0.0.1:8080 ubuntu@YOUR_VM_IP
 | **Job page → Build History → build number** | An individual build, its result, Console Output, and any archived artifacts. |
 | **Manage Jenkins** | System settings, plugins, credentials, and nodes. |
 
+## Understanding jobs, builds, and pipelines.
+
 A **job** is a saved automation task. A **build** is one execution of a job, such as `#1`. A **pipeline** is a job whose workflow is defined as a series of stages and steps. A **workspace** is the directory where Jenkins checks out files and runs the build.
 
 Next → [Create a Freestyle job](../module-02-jobs-builds/README.md)
-
-[Official Jenkins Linux installation guide](https://www.jenkins.io/doc/book/installing/linux/)

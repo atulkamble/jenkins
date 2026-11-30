@@ -1,0 +1,14 @@
+// Scripted Pipeline version of the introductory Jenkinsfile.
+node {
+    checkout scm
+
+    stage('Build') {
+        writeFile file: 'message.txt', text: 'Hello, Jenkins!'
+    }
+    stage('Test') {
+        sh 'test "$(cat message.txt)" = "Hello, Jenkins!"'
+    }
+    stage('Archive') {
+        archiveArtifacts artifacts: 'message.txt'
+    }
+}

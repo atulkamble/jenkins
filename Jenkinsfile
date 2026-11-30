@@ -4,17 +4,17 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                sh 'mkdir -p dist && printf "%s\\n" "Hello, Jenkins!" > dist/message.txt'
+                writeFile file: 'message.txt', text: 'Hello, Jenkins!'
             }
         }
         stage('Test') {
             steps {
-                sh 'test "$(cat dist/message.txt)" = "Hello, Jenkins!"'
+                sh 'test "$(cat message.txt)" = "Hello, Jenkins!"'
             }
         }
         stage('Archive') {
             steps {
-                archiveArtifacts artifacts: 'dist/message.txt'
+                archiveArtifacts artifacts: 'message.txt'
             }
         }
     }

@@ -74,14 +74,14 @@ A Jenkinsfile stores Pipeline code in Git. An **agent** provides the executor an
 | Declarative | `pipeline { agent any; stages { ... } }` | A consistent structure for common CI/CD workflows. |
 | Scripted | `node { stage('Build') { ... } }` | Groovy control flow for workflows that need more flexibility. |
 
-Compare the [Declarative Jenkinsfile](../Jenkinsfile) and [Scripted example](examples/Jenkinsfile-basic). Both build a greeting file, test its contents, and archive it.
+Compare the [Declarative Jenkinsfile](../Jenkinsfile) and [Scripted example](examples/Jenkinsfile-scripted). Both build a greeting file, test its contents, and archive it.
 
 ## Writing your first Jenkinsfile.
 
 1. In your fork, open the root [Jenkinsfile](../Jenkinsfile). Change `Hello, Jenkins!` to your own greeting in both the **Build** and **Test** stages. Commit the file to `main`.
 2. In Jenkins, select **New Item**, enter `hello-pipeline`, choose **Pipeline**, and select **OK**.
 3. Under **Pipeline → Definition**, choose **Pipeline script from SCM**. Select **Git**, enter `https://github.com/YOUR_GITHUB_USER/jenkins.git`, set the branch to `*/main`, and set **Script Path** to `Jenkinsfile`. Save.
-4. Select **Build Now**. In **Console Output**, confirm that Jenkins checked out the code and ran the Build, Test, and Archive stages. Download `dist/message.txt` from the build page.
-5. To run the Scripted version, set **Script Path** to `module-03-pipelines/examples/Jenkinsfile-basic`, run a build, then switch back to `Jenkinsfile`.
+4. Select **Build Now**. In **Console Output**, confirm that Jenkins checked out the code and ran the Build, Test, and Archive stages. Download `message.txt` from the build page.
+5. To run the Scripted version, set **Script Path** to `module-03-pipelines/examples/Jenkinsfile-scripted`, run a build, then switch back to `Jenkinsfile`.
 
 [Jenkins Pipeline syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)
